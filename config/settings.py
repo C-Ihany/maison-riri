@@ -160,6 +160,11 @@ GOOGLE_FORM_ACTION = env(
 GOOGLE_FORM_ENABLED = env_bool("MRD_GOOGLE_FORM_ENABLED", True)
 GOOGLE_FORM_TIMEOUT = float(env("MRD_GOOGLE_FORM_TIMEOUT", "8"))
 
+# --- Google Ads ---------------------------------------------------------------
+# Balise gtag.js chargée seulement après accord du visiteur (bandeau cookies,
+# mode consentement Google). Vide = aucune balise.
+GOOGLE_ADS_ID = env("MRD_GOOGLE_ADS_ID", "AW-18490429254")
+
 # --- E-mail : notification de nouvelle demande ------------------------------
 EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 EMAIL_HOST = env("DJANGO_EMAIL_HOST", "")

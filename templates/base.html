@@ -7,6 +7,28 @@
   <meta name="description" content="{% block description %}{% trans "Maison Riri Design imagine des concepts de décoration sur mesure pour anniversaires, fêtes privées, événements d'entreprise et mariages à Fribourg-en-Brisgau et ses environs, en Alsace et à Bâle." %}{% endblock %}">
   <meta name="theme-color" content="#4a1220">
   <script>document.documentElement.classList.add("js");</script>
+  {% if google_ads_id %}
+  <!-- Google tag (gtag.js) : refus par défaut, chargé seulement après accord (bandeau cookies). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("consent", "default", {ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied"});
+    gtag("js", new Date());
+    gtag("config", "{{ google_ads_id }}");
+    window.mrdConsent = function (granted) {
+      try { localStorage.setItem("mrd-consent", granted ? "granted" : "denied"); } catch (e) {}
+      if (!granted) return;
+      gtag("consent", "update", {ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted"});
+      if (document.getElementById("gtag-js")) return;
+      var tag = document.createElement("script");
+      tag.id = "gtag-js";
+      tag.async = true;
+      tag.src = "https://www.googletagmanager.com/gtag/js?id={{ google_ads_id }}";
+      document.head.appendChild(tag);
+    };
+    try { if (localStorage.getItem("mrd-consent") === "granted") window.mrdConsent(true); } catch (e) {}
+  </script>
+  {% endif %}
   <link rel="icon" href="{{ site_images.logo.url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Maison Riri Design">
@@ -28,6 +50,7 @@
   </main>
 
   {% include "partials/footer.html" %}
+  {% if google_ads_id %}{% include "partials/cookie_banner.html" %}{% endif %}
   <script src="{% static 'js/site.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>

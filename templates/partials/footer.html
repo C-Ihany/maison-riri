@@ -43,7 +43,8 @@
       <span>© {% now "Y" %} Maison Riri Design — {{ site.founder }}</span>
       <span>
         <a href="{% url 'core:legal' %}">{% trans "Mentions légales" %}</a> ·
-        <a href="{% url 'core:privacy' %}">{% trans "Protection des données" %}</a>
+        <a href="{% url 'core:privacy' %}">{% trans "Protection des données" %}</a>{% if google_ads_id %} ·
+        <button type="button" class="footer__link" data-consent-open>{% trans "Gérer les cookies" %}</button>{% endif %}
       </span>
     </div>
   </div>

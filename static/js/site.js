@@ -56,4 +56,24 @@
       summary.textContent = names.length ? names.join(" · ") : "";
     });
   }
+
+  // Bandeau cookies (Google Ads) : affiché tant qu'aucun choix n'est mémorisé
+  var consent = document.querySelector("[data-consent]");
+  if (consent && window.mrdConsent) {
+    var stored = null;
+    try { stored = localStorage.getItem("mrd-consent"); } catch (e) {}
+    if (!stored) consent.hidden = false;
+    consent.addEventListener("click", function (event) {
+      var choice = event.target.closest("[data-consent-choice]");
+      if (!choice) return;
+      var granted = choice.getAttribute("data-consent-choice") === "granted";
+      window.mrdConsent(granted);
+      consent.hidden = true;
+      // Retrait du consentement : recharger pour décharger la balise.
+      if (!granted && document.getElementById("gtag-js")) window.location.reload();
+    });
+    document.querySelectorAll("[data-consent-open]").forEach(function (button) {
+      button.addEventListener("click", function () { consent.hidden = false; });
+    });
+  }
 })();

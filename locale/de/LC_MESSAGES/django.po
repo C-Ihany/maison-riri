@@ -1159,15 +1159,15 @@ msgstr ""
 msgid "Cookies"
 msgstr "Cookies"
 
-#: .\templates\core\privacy.html:39
-msgid ""
-"Ce site ne dépose aucun cookie de mesure d'audience ni de publicité. Seuls "
-"des cookies techniques sont utilisés : mémorisation de la langue choisie et "
-"protection des formulaires contre la falsification de requêtes."
-msgstr ""
-"Diese Website setzt keine Analyse- oder Werbe-Cookies. Verwendet werden "
-"ausschließlich technische Cookies: Speicherung der gewählten Sprache und "
-"Schutz der Formulare vor Anfragefälschung."
+msgid "Les cookies techniques nécessaires au site sont toujours utilisés : mémorisation de la langue choisie et protection des formulaires contre la falsification de requêtes."
+msgstr "Technisch notwendige Cookies werden stets verwendet: Speicherung der gewählten Sprache und Schutz der Formulare vor Anfragefälschung."
+
+msgid "Avec votre accord uniquement, ce site utilise Google Ads (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande) pour mesurer l'efficacité de ses annonces. Des cookies publicitaires sont alors déposés et des données d'utilisation (pages consultées, adresse IP, identifiants en ligne) sont transmises à Google, y compris le cas échéant aux États-Unis, sur la base du cadre de protection des données UE–États-Unis. Base légale : votre consentement (art. 6, par. 1, let. a RGPD et § 25, al. 1 TDDDG). Sans accord, le script de Google n'est pas chargé."
+msgstr "Nur mit Ihrer Einwilligung nutzt diese Website Google Ads (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland), um die Wirksamkeit ihrer Anzeigen zu messen. Dabei werden Werbe-Cookies gesetzt und Nutzungsdaten (aufgerufene Seiten, IP-Adresse, Online-Kennungen) an Google übermittelt, gegebenenfalls auch in die USA auf Grundlage des EU-US Data Privacy Framework. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Ohne Einwilligung wird das Google-Skript nicht geladen."
+
+msgid "Votre choix est mémorisé dans votre navigateur. Vous pouvez le modifier ou retirer votre consentement à tout moment via le lien « Gérer les cookies » en bas de page."
+msgstr "Ihre Auswahl wird in Ihrem Browser gespeichert. Sie können sie jederzeit über den Link „Cookie-Einstellungen“ am Seitenende ändern oder Ihre Einwilligung widerrufen."
+
 
 #: .\templates\core\project_detail.html:27
 msgid ""
@@ -1841,3 +1841,15 @@ msgstr "Freiburg und Umgebung · Elsass · Basel"
 #~ "Ich arbeite ebenso an kleinen, intimen Feiern wie an Veranstaltungen mit "
 #~ "über hundertfünfzig Gästen — in enger Zusammenarbeit mit Locations, "
 #~ "Floristen, Caterern und Vermietern der Region."
+
+msgid "Gérer les cookies"
+msgstr "Cookie-Einstellungen"
+
+msgid "Ce site utilise des cookies Google Ads pour mesurer l'efficacité de ses annonces. Ils ne sont déposés qu'avec votre accord."
+msgstr "Diese Website verwendet Google-Ads-Cookies, um die Wirksamkeit ihrer Anzeigen zu messen. Sie werden nur mit Ihrer Einwilligung gesetzt."
+
+msgid "Refuser"
+msgstr "Ablehnen"
+
+msgid "Accepter"
+msgstr "Akzeptieren"

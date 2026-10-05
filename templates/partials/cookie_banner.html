@@ -1,0 +1,11 @@
+{% load i18n %}
+<div class="consent" data-consent role="dialog" aria-live="polite" aria-label="{% trans "Gérer les cookies" %}" hidden>
+  <p class="consent__text">
+    {% trans "Ce site utilise des cookies Google Ads pour mesurer l'efficacité de ses annonces. Ils ne sont déposés qu'avec votre accord." %}
+    <a href="{% url 'core:privacy' %}">{% trans "En savoir plus" %}</a>
+  </p>
+  <div class="consent__actions">
+    <button type="button" class="btn btn--light btn--sm" data-consent-choice="denied">{% trans "Refuser" %}</button>
+    <button type="button" class="btn btn--sm consent__accept" data-consent-choice="granted">{% trans "Accepter" %}</button>
+  </div>
+</div>
