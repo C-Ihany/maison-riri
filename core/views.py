@@ -3,7 +3,7 @@ import logging
 
 from django.conf import settings
 from django.contrib import admin, messages
-from django.http import HttpResponseRedirect
+from django.http import HttpResponsePermanentRedirect, HttpResponseRedirect
 from django.views.decorators.http import require_POST
 from django.core.mail import send_mail
 from django.http import HttpResponse
@@ -60,6 +60,15 @@ class PortfolioView(ListView):
 class ProjectDetailView(DetailView):
     template_name = "core/project_detail.html"
     context_object_name = "project"
+
+    # Anciens identifiants URL, redirigés vers le nouveau pour ne casser aucun lien.
+    RENAMED_SLUGS = {"dreamland": "dream-plan-do"}
+
+    def get(self, request, *args, **kwargs):
+        renamed = self.RENAMED_SLUGS.get(kwargs.get("slug"))
+        if renamed:
+            return HttpResponsePermanentRedirect(reverse("core:project_detail", kwargs={"slug": renamed}))
+        return super().get(request, *args, **kwargs)
 
     def get_queryset(self):
         return Project.objects.published().prefetch_related("images", "palette")

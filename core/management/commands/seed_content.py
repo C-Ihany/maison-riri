@@ -16,11 +16,11 @@ from core.models import PaletteColor, Project, ProjectImage
 
 ASSETS = Path(__file__).resolve().parents[2] / "assets"
 
-DREAMLAND = {
-    "slug": "dreamland",
+DREAM_PLAN_DO = {
+    "slug": "dream-plan-do",
     "kind": Project.Kind.REALIZED,
-    "title_fr": "Dreamland",
-    "title_de": "Dreamland",
+    "title_fr": "Dream Plan Do",
+    "title_de": "Dream Plan Do",
     "subtitle_fr": "Remise de diplômes · Arc-en-ciel & lettres lumineuses",
     "subtitle_de": "Abschlussfeier · Regenbogen & Leuchtbuchstaben",
     "event_type_fr": "Cérémonie de fin d'études",
@@ -46,7 +46,7 @@ DREAMLAND = {
         "Au centre, un backdrop en panneaux découpés reprend les mêmes teintes et sert "
         "de fond au coin gâteau : socles cylindriques, présentoirs à hauteurs multiples, "
         "bouquets de gerberas et de roses orangées.\n\n"
-        "La piste s'achève sur les lettres lumineuses « Dreamland », posées devant un mur "
+        "La piste s'achève sur les lettres lumineuses « Dream Plan Do », posées devant un mur "
         "de ballons pastel : le point de rendez-vous des photos de fin de soirée."
     ),
     "story_de": (
@@ -58,7 +58,7 @@ DREAMLAND = {
         "In der Mitte greift ein Backdrop aus geschnittenen Paneelen dieselben Töne auf "
         "und bildet den Hintergrund der Kuchenecke: zylindrische Sockel, Etageren in "
         "unterschiedlichen Höhen, Sträuße aus Gerbera und orangefarbenen Rosen.\n\n"
-        "Den Abschluss bilden die Leuchtbuchstaben „Dreamland“ vor einer Wand aus "
+        "Den Abschluss bilden die Leuchtbuchstaben „Dream Plan Do“ vor einer Wand aus "
         "Pastellballons — der Treffpunkt für die Fotos am Ende des Abends."
     ),
     "cover": "dreamland-corridor.jpg",
@@ -89,8 +89,8 @@ DREAMLAND = {
          "Le coin gâteau vu de face",
          "Die Kuchenecke von vorn"),
         ("dreamland-letters.jpg", ProjectImage.Stage.RESULT,
-         "Lettres lumineuses « Dreamland »",
-         "Leuchtbuchstaben „Dreamland“"),
+         "Lettres lumineuses « Dream Plan Do »",
+         "Leuchtbuchstaben „Dream Plan Do“"),
         ("dreamland-corridor.jpg", ProjectImage.Stage.RESULT,
          "Perspective depuis l'entrée de la salle",
          "Perspektive vom Saaleingang"),
@@ -175,7 +175,7 @@ class Command(BaseCommand):
             self.stderr.write("Dossier d'images introuvable : %s" % ASSETS)
             return
 
-        for data in (DREAMLAND, RED_WINE):
+        for data in (DREAM_PLAN_DO, RED_WINE):
             self._load(data, reset=options["reset"])
 
         self.stdout.write(self.style.SUCCESS("Portfolio de départ chargé."))

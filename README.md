@@ -174,7 +174,7 @@ projet concerné, avec un aperçu de chaque photo.
 `python manage.py seed_content` charge deux projets à partir des visuels fournis
 (`core/assets/`) :
 
-- **Dreamland** — cérémonie de fin d'études, arche de ballons et lettres
+- **Dream Plan Do** — cérémonie de fin d'études, arche de ballons et lettres
   lumineuses (réalisation, 7 photos) ;
 - **Thirty & Fabulous — Red Wine** — étude de concept pour un 30ᵉ anniversaire,
   reprise du dossier PDF (concept créatif, 2 moodboards, palette burgundy).

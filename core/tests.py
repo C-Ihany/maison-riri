@@ -169,9 +169,9 @@ class PageTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.project = Project.objects.create(
-            slug="dreamland",
-            title_fr="Dreamland",
-            title_de="Dreamland",
+            slug="dream-plan-do",
+            title_fr="Dream Plan Do",
+            title_de="Dream Plan Do",
             summary_fr="Une remise de diplômes colorée.",
             summary_de="Eine farbenfrohe Abschlussfeier.",
             cover=a_png("cover.png"),
@@ -208,22 +208,26 @@ class PageTests(TestCase):
         self.assertContains(response, "Über mich")
 
     def test_localized_fields_follow_the_active_language(self):
-        response = self.client.get("/de/portfolio/dreamland/")
+        response = self.client.get("/de/portfolio/dream-plan-do/")
         self.assertContains(response, "Eine farbenfrohe Abschlussfeier.")
+
+    def test_former_project_address_redirects_to_the_new_one(self):
+        response = self.client.get("/de/portfolio/dreamland/")
+        self.assertRedirects(response, "/de/portfolio/dream-plan-do/", status_code=301)
 
     def test_project_facts_use_a_neutral_label_not_the_form_question(self):
         self.project.event_type_fr = "Cérémonie de fin d'études"
         self.project.event_type_de = "Abschlussfeier"
         self.project.save()
-        response = self.client.get("/de/portfolio/dreamland/")
+        response = self.client.get("/de/portfolio/dream-plan-do/")
         self.assertContains(response, "Art der Veranstaltung")
         self.assertNotContains(response, "Welche Veranstaltung planen Sie?")
 
     def test_palette_names_follow_the_active_language(self):
         PaletteColor.objects.create(project=self.project, hex_code="#F0605F", name="Corail", name_de="Koralle")
         PaletteColor.objects.create(project=self.project, hex_code="#F49A4C", name="Abricot")
-        self.assertContains(self.client.get("/fr/portfolio/dreamland/"), "Corail")
-        german = self.client.get("/de/portfolio/dreamland/")
+        self.assertContains(self.client.get("/fr/portfolio/dream-plan-do/"), "Corail")
+        german = self.client.get("/de/portfolio/dream-plan-do/")
         self.assertContains(german, "Koralle")
         self.assertNotContains(german, "Corail")
         self.assertContains(german, "Abricot")  # repli sur le français
